@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+chakravyuh.db
+chakravyuh.db-journal
+app/models/*.task
+app/models/*.xml
+app/static/uploads/videos/*
+app/static/uploads/faces/*/
+app/static/processed/*
+!app/static/uploads/videos/.gitkeep
+!app/static/uploads/faces/.gitkeep
+!app/static/processed/.gitkeep
+.env
+*.log
+yolov8n.pt

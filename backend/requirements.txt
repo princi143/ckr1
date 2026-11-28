@@ -1,0 +1,33 @@
+# CHAKRAVYUH backend — pinned, verified-compatible versions
+# Tested together in a clean environment (see COMPATIBILITY.md for notes).
+#
+# NOTE ON MEDIAPIPE: 0.10.21 (as originally requested) has been pulled from
+# PyPI and can no longer be installed — the oldest installable 0.10.x build
+# is 0.10.30. Versions >=0.10.30 also removed the legacy `mp.solutions.hands`
+# API entirely; only the modern Tasks API (`mediapipe.tasks.python.vision.
+# HandLandmarker`) remains. The gesture module in this project is written
+# against that Tasks API. See COMPATIBILITY.md for details.
+
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.32
+websockets==15.0.1
+pydantic==2.13.5
+sqlalchemy==2.0.46
+aiofiles==24.1.0
+python-dotenv==1.1.1
+
+numpy==2.5.3
+opencv-contrib-python==5.0.0.93
+mediapipe==0.10.32
+ultralytics==8.4.220
+pillow==12.3.0
+
+# IMPORTANT: ultralytics depends on plain `opencv-python`, which installs
+# into the SAME `cv2` package directory as `opencv-contrib-python` above.
+# Whichever gets written last wins, and pip's install order is not
+# guaranteed — so after installing this file, ALWAYS run:
+#   pip install --force-reinstall --no-deps opencv-contrib-python==5.0.0.93
+# This forces the contrib build (which includes cv2.face, needed by the
+# personnel-verification module) to win deterministically. The provided
+# setup scripts (setup_env.ps1 / setup_env.sh) do this automatically.
