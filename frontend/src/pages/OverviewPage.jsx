@@ -63,10 +63,11 @@ export default function OverviewPage() {
 
           <h3 style={{ marginTop: 24 }}>About this deployment</h3>
           <p style={{ color: "var(--ivory-dim)", fontSize: "0.85rem", lineHeight: 1.5 }}>
-            CHAKRAVYUH runs four CV modules against a FastAPI backend: hand-signal recognition
+            CHAKRAVYUH runs five CV modules against a FastAPI backend: hand-signal recognition
             (MediaPipe HandLandmarker), YOLOv8n person detection with polygon restricted zones,
-            CCTV footage analysis, and an offline LBPH-based personnel registry. All inference runs
-            locally — no cloud APIs or keys.
+            continuous coverage-reliability and human/background motion estimation, CCTV footage
+            analysis, and an offline LBPH-based personnel registry. All inference runs locally —
+            no cloud APIs or keys.
           </p>
         </div>
       </div>

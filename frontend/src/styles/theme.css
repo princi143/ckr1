@@ -335,6 +335,9 @@ label {
 .badge.offline { background: rgba(192, 69, 60, 0.2); color: var(--danger); }
 .badge.authorized { background: rgba(108, 154, 82, 0.2); color: var(--success); }
 .badge.unauthorized { background: rgba(192, 69, 60, 0.2); color: var(--danger); }
+.badge.ok { background: rgba(108, 154, 82, 0.2); color: var(--success); }
+.badge.degraded { background: rgba(200, 150, 63, 0.2); color: var(--warning); }
+.badge.unavailable { background: rgba(192, 69, 60, 0.2); color: var(--danger); }
 
 table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--graphite-700); }
@@ -382,4 +385,37 @@ th { color: var(--ivory-dim); font-weight: 600; font-size: 0.75rem; text-transfo
   height: 100%;
   background: var(--copper);
   transition: width 0.3s ease;
+}
+
+.legend-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: var(--ivory-dim);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.reliability-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--graphite-700);
+}
+
+.reliability-row-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
 }

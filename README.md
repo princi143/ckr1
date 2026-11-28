@@ -1,7 +1,7 @@
 # CHAKRAVYUH — AI-Powered Perimeter Security (prototype)
 
 A software-only demonstration of a border/perimeter security monitoring
-system, built by team HOGWARTS HACKERS (SIT, 2026). Four CV modules share
+system, built by team HOGWARTS HACKERS (SIT, 2026). Five CV modules share
 one FastAPI backend and one React dashboard:
 
 1. **Hand gesture recognition** — MediaPipe HandLandmarker + a rule-based
@@ -12,6 +12,15 @@ one FastAPI backend and one React dashboard:
    back plus an event timeline and summary stats.
 4. **Authorized personnel vs. unverified-person detection** — an offline
    (no cloud API) LBPH face-recognition registry.
+5. **Coverage reliability + human/background motion** — a camera's view can
+   be blocked by trees, walls, weather or objects; this module continuously
+   estimates, cell by cell, which parts of the frame are currently reliable
+   (focus/exposure/contrast/edge-detail + frozen-frame detection), scores
+   every restricted zone's coverage accordingly, and separates genuine human
+   motion from background disturbance (foliage, vehicles, animals) using
+   frame-difference regions checked against the YOLO person boxes from
+   module 2. Everything is an estimate from pixels, not a claim the system
+   can see through an obstruction — see `app/modules/coverage.py`.
 
 Everything runs locally — no Docker, no paid APIs, no API keys. Three small
 public model files are downloaded automatically on first use (see
@@ -47,18 +56,23 @@ in `frontend/.env` if your backend runs elsewhere.
 
 ### 3. Use it
 
-- **Hand Signals** / **Intrusion & Zones** / **Personnel**: click "Start
-  Camera" — your browser will ask for webcam permission.
+- **Hand Signals** / **Intrusion & Zones** / **Coverage Map** / **Personnel**:
+  click "Start Camera" — your browser will ask for webcam permission.
 - **Intrusion & Zones**: click "+ Draw Restricted Zone", click 3+ points on
   the live feed to outline an area, name it, save. Any detected person whose
   feet fall inside an active zone triggers a critical alert.
+- **Coverage Map**: shows a live green/amber/red grid over the feed — where
+  the camera's own image quality says its view is currently reliable,
+  degraded, or effectively blind — plus a per-restricted-zone reliability
+  percentage and a human vs. background vs. uncertain label on anything
+  moving in frame.
 - **CCTV Analysis**: upload a video file; it's processed in the background
   (progress bar updates live) and returns an annotated copy plus an event
   timeline.
 - **Personnel**: enroll someone with their name + 1 or more clear face
   photos, then any live or video face that doesn't match the registry is
   flagged **UNVERIFIED**.
-- **Overview**: live alert feed across all four modules + module health.
+- **Overview**: live alert feed across all five modules + module health.
 
 ## Project layout
 
@@ -66,7 +80,7 @@ in `frontend/.env` if your backend runs elsewhere.
 backend/
   app/
     core/        # config, DB models, image helpers, WS manager, model downloads
-    modules/      gesture.py, detection.py, personnel.py, video_analysis.py — the actual CV logic
+    modules/      gesture.py, detection.py, coverage.py, personnel.py, video_analysis.py — the actual CV logic
     routers/      FastAPI endpoints (REST + WebSocket) per module
     main.py       app wiring
   requirements.txt

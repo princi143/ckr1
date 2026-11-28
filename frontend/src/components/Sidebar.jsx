@@ -2,6 +2,7 @@ const NAV_ITEMS = [
   { key: "overview", label: "Overview", icon: "◈" },
   { key: "gesture", label: "Hand Signals", icon: "✋" },
   { key: "intrusion", label: "Intrusion & Zones", icon: "⛶" },
+  { key: "coverage", label: "Coverage Map", icon: "◪" },
   { key: "video", label: "CCTV Analysis", icon: "▶" },
   { key: "personnel", label: "Personnel", icon: "🛡" },
   { key: "settings", label: "Settings", icon: "⚙" },

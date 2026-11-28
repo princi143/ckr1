@@ -120,6 +120,51 @@ class VideoJobOut(BaseModel):
         from_attributes = True
 
 
+# ---------- Coverage reliability (module 5) ----------
+class CoverageCellResult(BaseModel):
+    row: int
+    col: int
+    score: float
+    state: str
+    persistent: bool
+    since_s: float
+
+
+class CoverageZoneReliability(BaseModel):
+    zone_id: int
+    name: str
+    reliability: float
+    state: str
+
+
+class CoverageMotionRegion(BaseModel):
+    box_xyxy: tuple[float, float, float, float]
+    classification: str
+    reason: str
+
+
+class CoverageMetrics(BaseModel):
+    blur_variance: float
+    brightness: float
+    contrast: float
+    edge_density: float
+    entropy: float
+    frame_delta: float
+    scene_change: float
+    frozen: bool
+
+
+class CoverageResponse(BaseModel):
+    score: float
+    state: str
+    metrics: CoverageMetrics
+    grid: dict[str, int]
+    cells: list[CoverageCellResult]
+    zone_reliability: list[CoverageZoneReliability]
+    motion_regions: list[CoverageMotionRegion]
+    note: str
+
+
 # ---------- Dashboard ----------
 class DashboardSummary(BaseModel):
     total_events_today: int

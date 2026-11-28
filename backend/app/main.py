@@ -18,7 +18,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.core.config import ALLOWED_ORIGINS, APP_NAME, APP_VERSION, STATIC_DIR
 from app.core.database import init_db
-from app.routers import dashboard, detection, events, gesture, personnel, video, zones
+from app.routers import coverage, dashboard, detection, events, gesture, personnel, video, zones
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 logger = logging.getLogger("chakravyuh")
@@ -38,6 +38,7 @@ app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 app.include_router(zones.router)
 app.include_router(gesture.router)
 app.include_router(detection.router)
+app.include_router(coverage.router)
 app.include_router(personnel.router)
 app.include_router(video.router)
 app.include_router(events.router)

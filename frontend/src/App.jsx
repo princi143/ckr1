@@ -4,6 +4,7 @@ import TopBar from "./components/TopBar";
 import OverviewPage from "./pages/OverviewPage";
 import GesturePage from "./pages/GesturePage";
 import IntrusionPage from "./pages/IntrusionPage";
+import CoveragePage from "./pages/CoveragePage";
 import VideoPage from "./pages/VideoPage";
 import PersonnelPage from "./pages/PersonnelPage";
 import SettingsPage from "./pages/SettingsPage";
@@ -13,6 +14,7 @@ const PAGES = {
   overview: OverviewPage,
   gesture: GesturePage,
   intrusion: IntrusionPage,
+  coverage: CoveragePage,
   video: VideoPage,
   personnel: PersonnelPage,
   settings: SettingsPage,

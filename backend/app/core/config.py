@@ -60,5 +60,33 @@ FACE_MATCH_CONFIDENCE_THRESHOLD = float(os.environ.get("CKR_FACE_CONF", "70.0"))
 GESTURE_MIN_DETECTION_CONFIDENCE = float(os.environ.get("CKR_GESTURE_CONF", "0.6"))
 VIDEO_ANALYSIS_SAMPLE_EVERY_N_FRAMES = int(os.environ.get("CKR_VIDEO_SAMPLE_N", "5"))
 
+# Module 5 — coverage-reliability tuning.
+# A camera's field of view can be degraded by trees, walls, weather, dirt on the
+# lens, or something simply parked in front of it; these knobs control how the
+# blind-spot grid and human/background motion split in app/modules/coverage.py
+# are scored. Every one of them is measured from pixels, not ground truth.
+COVERAGE_GRID_COLS = int(os.environ.get("CKR_COVERAGE_COLS", "8"))
+COVERAGE_GRID_ROWS = int(os.environ.get("CKR_COVERAGE_ROWS", "6"))
+# A grid cell's local-detail score (edge density + focus, 0-100ish) below
+# COVERAGE_CELL_UNAVAILABLE has no usable texture at all (likely blocked);
+# below COVERAGE_CELL_DEGRADED it's thin but not unusable (haze, glare, dusk).
+COVERAGE_CELL_UNAVAILABLE = float(os.environ.get("CKR_COVERAGE_CELL_UNAVAILABLE", "6.0"))
+COVERAGE_CELL_DEGRADED = float(os.environ.get("CKR_COVERAGE_CELL_DEGRADED", "14.0"))
+# Frames a cell must stay degraded/unavailable before we call it "persistent"
+# (a settled obstruction) rather than a passing shadow or compression artifact.
+COVERAGE_PERSISTENCE_FRAMES = int(os.environ.get("CKR_COVERAGE_PERSISTENCE_FRAMES", "20"))
+# A restricted zone is only as trustworthy as the coverage underneath it; below
+# this fraction of "ok" cells we can no longer vouch for that zone and raise an
+# alert. Analogous hysteresis + cooldown to the intrusion module's.
+COVERAGE_ZONE_ALERT_THRESHOLD = float(os.environ.get("CKR_COVERAGE_ZONE_ALERT", "0.5"))
+COVERAGE_ALERT_COOLDOWN_S = float(os.environ.get("CKR_COVERAGE_COOLDOWN_S", "20.0"))
+# Minimum pixel area (at the 320x180 analysis scale) for a frame-difference
+# blob to count as a motion region at all, instead of sensor noise.
+COVERAGE_MOTION_MIN_AREA = int(os.environ.get("CKR_COVERAGE_MOTION_MIN_AREA", "40"))
+# How many frames back the lagged frame-difference compares against — long
+# enough that a person mid-stride still registers as motion, short enough that
+# it doesn't smear across a whole walk cycle.
+COVERAGE_LAG_FRAMES = int(os.environ.get("CKR_COVERAGE_LAG_FRAMES", "6"))
+
 APP_NAME = "CHAKRAVYUH"
 APP_VERSION = "2.0.0"

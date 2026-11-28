@@ -30,6 +30,7 @@ def summary(db: Session = Depends(get_db)):
         modules_status={
             "gesture": "online",
             "intrusion": "online",
+            "coverage": "online",
             "video": "online",
             "personnel": "online",
         },

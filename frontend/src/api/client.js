@@ -42,6 +42,10 @@ export const api = {
   analyzeDetectionFrame: (image_base64, source = "webcam-0") =>
     request("/api/detection/frame", { method: "POST", body: JSON.stringify({ image_base64, source }) }),
 
+  // Coverage reliability
+  analyzeCoverageFrame: (image_base64, source = "webcam-0") =>
+    request("/api/coverage/frame", { method: "POST", body: JSON.stringify({ image_base64, source }) }),
+
   // Personnel
   listPersonnel: () => request("/api/personnel"),
   enrollPersonnel: (formData) => request("/api/personnel/enroll", { method: "POST", body: formData }),
