@@ -18,10 +18,7 @@ pip install --force-reinstall --no-deps opencv-contrib-python==5.0.0.93
 
 echo
 echo "Verifying installation..."
-python -c "import cv2; assert hasattr(cv2, 'face'), 'cv2.face missing!'; print('cv2', cv2.__version__, 'OK (face module present)')"
-python -c "import mediapipe; print('mediapipe', mediapipe.__version__, 'OK')"
-python -c "from ultralytics import YOLO; print('ultralytics OK')"
-python -c "import fastapi, uvicorn, sqlalchemy; print('FastAPI stack OK')"
+python verify_install.py
 
 echo
 echo "Setup complete. Start the backend with:"
